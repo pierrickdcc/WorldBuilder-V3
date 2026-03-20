@@ -5,8 +5,9 @@ import { app } from 'electron';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 // Path to the SQLite database
+// In development, __dirname is dist-electron. We want it in the project root.
 const dbPath = process.env.NODE_ENV === 'development'
-    ? path.join(__dirname, '../../worldbuilder.sqlite')
+    ? path.join(__dirname, '../worldbuilder.sqlite')
     : path.join(app.getPath('userData'), 'worldbuilder.sqlite');
 const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');

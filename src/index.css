@@ -88,8 +88,21 @@ body {
   display: flex;
   height: 100vh;
   width: 100vw;
-  /* Top drag region for Mac titleBarStyle: hiddenInset */
-  padding-top: 32px;
+  /* Adjusting so layout isn't offset. The drag region will be an overlay instead, or we let the top bar handle it natively */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Draggable title bar for Mac hiddenInset */
+.titlebar-drag-region {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  -webkit-app-region: drag;
+  z-index: 9999;
+  pointer-events: none; /* Let clicks pass through to UI below where possible */
 }
 
 /* Typography Overrides */

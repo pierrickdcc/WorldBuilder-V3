@@ -148,9 +148,9 @@ export function Editor({ article, onSave, onBack }: EditorProps) {
       height: '100%',
       display: 'flex',
       flexDirection: 'column',
-      backgroundColor: 'var(--bg-primary)',
+      background: 'linear-gradient(135deg, var(--bg-primary) 0%, rgba(18,16,28,0.9) 100%)',
     }}>
-      <div style={{ padding: '40px 60px', flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ padding: '40px 60px', flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
         {onBack && (
           <button
             onClick={() => { handleSave(); onBack(); }}
@@ -158,37 +158,55 @@ export function Editor({ article, onSave, onBack }: EditorProps) {
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              padding: '6px 12px',
-              background: 'var(--bg-tertiary)',
+              padding: '8px 16px',
+              background: 'rgba(255,255,255,0.05)',
               color: 'var(--text-secondary)',
               border: '1px solid var(--border-color)',
-              borderRadius: '6px',
+              borderRadius: '8px',
               cursor: 'pointer',
-              fontSize: '13px',
-              fontWeight: 500,
-              marginBottom: '16px',
+              fontSize: '14px',
+              fontWeight: 600,
+              marginBottom: '24px',
               width: 'fit-content',
-              transition: 'all 0.15s',
+              transition: 'all 0.2s ease',
+              backdropFilter: 'blur(10px)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'var(--bg-tertiary)';
+              e.currentTarget.style.color = 'var(--text-primary)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+              e.currentTarget.style.color = 'var(--text-secondary)';
             }}
           >
-            <ArrowLeft size={14} /> Back to Read
+            <ArrowLeft size={16} /> Back to Read
           </button>
         )}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '32px',
+          paddingBottom: '16px',
+          borderBottom: '1px solid rgba(139, 92, 246, 0.3)'
+        }}>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onBlur={handleTitleBlur}
             placeholder="Article Title..."
             style={{
-              fontSize: '36px',
-              fontWeight: 700,
+              fontSize: '42px',
+              fontWeight: 800,
               color: 'var(--text-primary)',
               background: 'transparent',
               border: 'none',
               outline: 'none',
               width: '100%',
-              letterSpacing: '-1px'
+              letterSpacing: '-0.02em',
+              textShadow: '0 2px 10px rgba(0,0,0,0.5)',
+              fontFamily: 'var(--font-family)',
             }}
           />
           {templates.length > 0 && (
@@ -218,8 +236,19 @@ export function Editor({ article, onSave, onBack }: EditorProps) {
         {renderTemplateFields()}
 
         {/* TipTap WYSIWYG Editor */}
-        <div style={{ display: 'flex', flexDirection: 'row', flex: 1, minHeight: '400px', gap: '24px' }}>
-          <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'row',
+          flex: 1,
+          minHeight: '400px',
+          gap: '32px',
+          background: 'var(--bg-secondary)',
+          borderRadius: '12px',
+          border: '1px solid var(--border-color)',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+          overflow: 'hidden'
+        }}>
+          <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', background: 'var(--bg-primary)' }}>
             <TipTapEditor 
               content={content}
               onChange={handleEditorChange}
@@ -233,20 +262,21 @@ export function Editor({ article, onSave, onBack }: EditorProps) {
                 position: 'absolute',
                 bottom: '24px',
                 right: '24px',
-                backgroundColor: 'var(--bg-tertiary)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '8px',
+                backgroundColor: 'rgba(30,25,45,0.95)',
+                border: '1px solid var(--border-highlight)',
+                borderRadius: '12px',
                 padding: '16px',
-                width: '300px',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
+                width: '320px',
+                boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
                 color: 'var(--text-primary)',
-                zIndex: 10
+                zIndex: 10,
+                backdropFilter: 'blur(10px)'
               }}>
-                <div style={{ fontSize: '12px', color: 'var(--accent-color)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
-                  ✨ AI Link Suggestions
+                <div style={{ fontSize: '13px', color: 'var(--accent-color)', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>✨</span> AI Link Suggestions
                 </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                  Based on your recent text, you might want to link to:
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px', lineHeight: 1.4 }}>
+                  Based on context, consider linking to:
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {suggestions.map(s => (
@@ -257,26 +287,39 @@ export function Editor({ article, onSave, onBack }: EditorProps) {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        backgroundColor: 'var(--bg-secondary)',
-                        padding: '8px 12px',
-                        borderRadius: '6px',
-                        border: '1px solid transparent',
+                        backgroundColor: 'rgba(255,255,255,0.05)',
+                        padding: '10px 14px',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(255,255,255,0.1)',
                         cursor: 'pointer',
                         color: 'var(--text-primary)',
                         fontFamily: 'var(--font-family)',
                         fontSize: '14px',
-                        textAlign: 'left'
+                        textAlign: 'left',
+                        transition: 'all 0.2s',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)';
+                        e.currentTarget.style.borderColor = 'var(--accent-color)';
+                        e.currentTarget.style.transform = 'translateY(-2px)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
+                        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+                        e.currentTarget.style.transform = 'translateY(0)';
                       }}
                     >
-                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.title}</span>
-                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>M: {s.score.toFixed(2)}</span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>{s.title}</span>
+                      <span style={{ fontSize: '11px', color: 'var(--accent-secondary)', fontWeight: 600 }}>M: {s.score.toFixed(2)}</span>
                     </button>
                   ))}
                 </div>
               </div>
             )}
           </div>
-          <TableOfContents contentHtml={content} />
+          <div style={{ width: '280px', borderLeft: '1px solid var(--border-color)', background: 'var(--bg-secondary)' }}>
+            <TableOfContents contentHtml={content} />
+          </div>
         </div>
       </div>
     </div>

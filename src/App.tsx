@@ -257,21 +257,26 @@ function App() {
 
   if (!hasEntered && leftTabs.length === 0 && rightTabs.length === 0) {
     return (
-      <div className="app-container" style={{ paddingTop: 0 }}>
-        <HomeDashboard 
-          onEnter={() => setHasEntered(true)} 
-        />
-        <CommandPalette 
-          articles={articles} 
-          onSelectArticle={navigateToArticle} 
-        />
-      </div>
+      <>
+        <div className="titlebar-drag-region"></div>
+        <div className="app-container" style={{ paddingTop: 0 }}>
+          <HomeDashboard
+            onEnter={() => setHasEntered(true)}
+          />
+          <CommandPalette
+            articles={articles}
+            onSelectArticle={navigateToArticle}
+          />
+        </div>
+      </>
     );
   }
 
   return (
-    <div className="app-container">
-      <CommandPalette 
+    <>
+      <div className="titlebar-drag-region"></div>
+      <div className="app-container" style={{ paddingTop: '32px' }}>
+        <CommandPalette
         articles={articles} 
         onSelectArticle={navigateToArticle} 
       />
@@ -359,6 +364,7 @@ function App() {
         </Group>
       </div>
     </div>
+    </>
   );
 }
 
