@@ -1,26 +1,27 @@
 :root {
-  /* Core Colors - Obsidian/Deep Space native feel */
-  --bg-base: #000000;
-  --bg-primary: #05050A; /* Deeper, colder space black */
-  --bg-secondary: rgba(18, 16, 28, 0.65); /* Translucent dark purple for glass */
-  --bg-tertiary: rgba(30, 25, 45, 0.6);
-  --bg-glass: rgba(13, 10, 20, 0.5);
+  /* Core Colors - VS Code native feel */
+  --bg-base: #1e1e1e;
+  --bg-primary: #1e1e1e; /* VS Code dark background */
+  --bg-secondary: #252526; /* VS Code sidebar/panel */
+  --bg-tertiary: #2d2d2d; /* VS Code inactive tabs */
+  --bg-activity-bar: #333333;
+  --bg-glass: rgba(30, 30, 30, 0.85);
 
   /* Borders & Shadows */
-  --border-color: rgba(139, 92, 246, 0.2); /* Subtle purple glass border */
-  --border-highlight: rgba(236, 72, 153, 0.4); /* Neon pink highlight */
+  --border-color: #3c3c3c; /* VS Code default border */
+  --border-highlight: #007acc; /* VS Code blue highlight */
   
   /* Text */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
+  --text-primary: #cccccc;
+  --text-secondary: #999999;
+  --text-muted: #6b6b6b;
   
-  /* Accents (Vivid Gaming DA - Neon Purple & Cyan/Pink) */
-  --accent-color: #d946ef; /* Vivid Fuchsia */
-  --accent-hover: #f0abfc;
-  --accent-glow: rgba(217, 70, 239, 0.4);
-  --accent-secondary: #06b6d4; /* Vivid Cyan */
-  --accent-secondary-glow: rgba(6, 182, 212, 0.4);
+  /* Accents (VS Code blue) */
+  --accent-color: #007acc; /* VS Code blue */
+  --accent-hover: #0098ff;
+  --accent-glow: rgba(0, 122, 204, 0.4);
+  --accent-secondary: #4d4d4d;
+  --accent-secondary-glow: rgba(77, 77, 77, 0.4);
   
   /* State Colors */
   --danger-color: #ef4444;
@@ -41,10 +42,6 @@
 body {
   font-family: var(--font-family);
   background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(circle at 15% 0%, rgba(217, 70, 239, 0.15), transparent 60%),
-    radial-gradient(circle at 85% 100%, rgba(6, 182, 212, 0.12), transparent 60%),
-    radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.08), transparent 70%);
   color: var(--text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -52,20 +49,15 @@ body {
   overflow: hidden; /* Avoid double scrollbars in desktop apps */
 }
 
-/* Glassmorphism Utilities */
+/* UI Utilities */
 .glass-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: var(--bg-secondary);
 }
 
 .glass-card {
   background: var(--bg-secondary);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
 }
 
 /* Custom Scrollbar for Mac/Windows */
