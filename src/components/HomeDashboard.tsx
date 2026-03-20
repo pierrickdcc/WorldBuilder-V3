@@ -1,4 +1,4 @@
-import { BookOpen, Presentation, ChevronDown } from 'lucide-react';
+import { BookOpen, Presentation, ChevronDown, Shield } from 'lucide-react';
 
 interface HomeDashboardProps {
   onEnter: () => void;
@@ -6,7 +6,7 @@ interface HomeDashboardProps {
 
 export function HomeDashboard({ onEnter }: HomeDashboardProps) {
   return (
-    <div style={{ height: '100%', overflowY: 'auto', backgroundColor: 'var(--bg-base)' }}>
+    <div style={{ height: '100%', overflowY: 'auto', backgroundColor: 'var(--bg-base)', scrollBehavior: 'smooth' }}>
       {/* Hero Section */}
       <div style={{
         position: 'relative',
@@ -16,6 +16,7 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
         alignItems: 'center',
         justifyContent: 'flex-start',
         padding: '0 10%',
+        overflow: 'hidden'
       }}>
         {/* Background Map Image */}
         <div style={{
@@ -41,68 +42,91 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(0deg, var(--bg-base) 0%, transparent 30%)',
+          background: 'linear-gradient(0deg, var(--bg-base) 0%, rgba(0,0,0,0.5) 70%, transparent 100%)',
           zIndex: 1
         }} />
 
         {/* Hero Content */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '800px', transform: 'translateY(-20px)' }}>
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', transform: 'translateY(-20px)', animation: 'fadeInUp 1s ease-out' }}>
+          <div style={{ display: 'inline-block', padding: '6px 12px', borderRadius: '20px', background: 'rgba(217, 70, 239, 0.15)', border: '1px solid var(--accent-color)', color: 'var(--accent-hover)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1.5rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            Next-Gen Worldbuilding
+          </div>
           <h1 style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '4.5rem',
+            fontSize: '4.8rem',
             fontWeight: 800,
             lineHeight: 1.1,
             color: 'var(--text-primary)',
-            textShadow: '0 4px 30px rgba(0,0,0,0.5)',
-            marginBottom: '1rem',
-            letterSpacing: '-0.02em'
+            textShadow: '0 4px 40px rgba(0,0,0,0.8)',
+            marginBottom: '1.5rem',
+            letterSpacing: '-0.03em'
           }}>
-            Create your world.<br />
-            <span style={{ color: 'var(--accent-secondary)' }}>Manage your Campaign.</span><br />
-            Plan your novel.<br />
-            <span style={{ color: 'var(--accent-color)' }}>Be a Hero.</span>
+            Forge your reality.<br />
+            <span style={{ color: 'var(--accent-secondary)', textShadow: '0 0 20px var(--accent-secondary-glow)' }}>Master your Universe.</span><br />
+            <span style={{ color: 'var(--accent-color)', textShadow: '0 0 20px var(--accent-glow)' }}>Become the Architect.</span>
           </h1>
           <p style={{
-            fontSize: '1.25rem',
+            fontSize: '1.35rem',
             color: 'var(--text-secondary)',
-            marginBottom: '2rem',
-            maxWidth: '600px',
-            textShadow: '0 2px 10px rgba(0,0,0,0.8)'
+            marginBottom: '2.5rem',
+            maxWidth: '650px',
+            textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+            lineHeight: 1.6
           }}>
-            The ultimate toolset for worldbuilders, game masters, and authors. Your entire universe, beautifully organized in one place.
+            The ultimate offline-first toolset for visionaries. Organize lore, link ideas dynamically, map out kingdoms, and forge campaigns seamlessly.
           </p>
           
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
             <button
               onClick={onEnter}
               className="glass-button"
               style={{
-                padding: '16px 36px',
-                fontSize: '1.2rem',
-                fontWeight: 600,
-                background: 'var(--accent-color)',
+                padding: '18px 42px',
+                fontSize: '1.25rem',
+                fontWeight: 700,
+                background: 'linear-gradient(135deg, var(--accent-color), #a21caf)',
                 color: 'white',
-                border: 'none',
-                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '12px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
                 cursor: 'pointer',
-                boxShadow: '0 0 25px var(--accent-glow)',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-                marginTop: '10px'
+                boxShadow: '0 10px 30px var(--accent-glow), inset 0 2px 4px rgba(255,255,255,0.3)',
+                transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px) scale(1.05)';
-                e.currentTarget.style.boxShadow = '0 0 40px var(--accent-glow)';
+                e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
+                e.currentTarget.style.boxShadow = '0 15px 40px var(--accent-glow), inset 0 2px 4px rgba(255,255,255,0.3)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.boxShadow = '0 0 25px var(--accent-glow)';
+                e.currentTarget.style.boxShadow = '0 10px 30px var(--accent-glow), inset 0 2px 4px rgba(255,255,255,0.3)';
               }}
             >
-              Enter Studio
+              Enter Studio <Shield size={20} />
             </button>
+            <a href="#discover" style={{
+              color: 'var(--text-primary)',
+              fontSize: '1.1rem',
+              fontWeight: 600,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '12px 24px',
+              borderRadius: '8px',
+              transition: 'background 0.2s',
+              cursor: 'pointer'
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('discover')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
+            onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+            >
+              Explore Features
+            </a>
           </div>
         </div>
 
@@ -119,10 +143,13 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
           alignItems: 'center',
           gap: '8px',
           animation: 'bounce 2s infinite',
-          opacity: 0.7
-        }}>
-          <span style={{ fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Discover</span>
-          <ChevronDown size={24} />
+          opacity: 0.7,
+          cursor: 'pointer'
+        }}
+        onClick={() => document.getElementById('discover')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          <span style={{ fontSize: '0.85rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600 }}>Scroll</span>
+          <ChevronDown size={28} style={{ color: 'var(--accent-secondary)' }} />
         </div>
       </div>
 
@@ -133,21 +160,29 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
             40% { transform: translateY(-10px) translateX(-50%); }
             60% { transform: translateY(-5px) translateX(-50%); }
           }
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(-20px); }
+          }
         `}
       </style>
 
       {/* Feature Grids */}
-      <div style={{ padding: '4rem 10%', position: 'relative', zIndex: 10, background: 'var(--bg-base)' }}>
-        <h2 style={{
-          fontSize: '2rem',
-          color: 'var(--text-primary)',
-          marginBottom: '2rem',
-          fontFamily: 'var(--font-mono)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em'
-        }}>
-          Discover Your Universe
-        </h2>
+      <div id="discover" style={{ padding: '6rem 10%', position: 'relative', zIndex: 10, background: 'var(--bg-base)' }}>
+        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <h2 style={{
+            fontSize: '2.5rem',
+            color: 'var(--text-primary)',
+            fontFamily: 'var(--font-mono)',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            margin: 0
+          }}>
+            Discover Your Universe
+          </h2>
+          <div style={{ height: '4px', width: '60px', background: 'var(--accent-color)', margin: '1rem auto', borderRadius: '2px', boxShadow: '0 0 10px var(--accent-glow)' }} />
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', maxWidth: '700px', margin: '0 auto' }}>Everything you need to build intricate worlds and tell compelling stories, all in one powerful dashboard.</p>
+        </div>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
           

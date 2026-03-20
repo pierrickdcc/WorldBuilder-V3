@@ -1,5 +1,4 @@
-import React from 'react';
-import { BookOpen, Map, Clock, Network, FileText, Database, Shield, Image as ImageIcon } from 'lucide-react';
+import { BookOpen, Map, Clock, Network, FileText, Database } from 'lucide-react';
 
 export function TutorialView() {
   return (
@@ -28,8 +27,8 @@ export function TutorialView() {
           <p>
             Create articles to flesh out characters, locations, and magic systems. You can organize them into folders on the left panel.
           </p>
-          <ul style={{ paddingLeft: '20px', marginTop: '12px', spaceY: '8px' }}>
-            <li><strong>Secret Blocks:</strong> In the editor, use the Eye icon (or type <code style={{background: 'rgba(255,255,255,0.1)', padding: '2px 6px', borderRadius: '4px'}}>/secret</code>) to write Game Master notes. These are blurred in viewing mode to prevent spoilers!</li>
+          <ul style={{ paddingLeft: '20px', marginTop: '12px' }}>
+            <li style={{ marginBottom: '8px' }}><strong>Secret Blocks:</strong> In the editor, use the Eye icon (or type <code style={{background: 'rgba(255,255,255,0.1)', padding: '2px 6px', borderRadius: '4px'}}>/secret</code>) to write Game Master notes. These are blurred in viewing mode to prevent spoilers!</li>
             <li><strong>Stat Blocks:</strong> Use the Shield icon to insert a beautifully styled RPG Stat Block.</li>
           </ul>
         </div>
