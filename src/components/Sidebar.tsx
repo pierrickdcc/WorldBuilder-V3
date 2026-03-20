@@ -53,7 +53,7 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
       await window.electronAPI.createCategory({
         id: newId,
         name: newFolderName.trim(),
-        parentId: isCreatingFolder === null ? null : (isCreatingFolder as string),
+        parentId: (isCreatingFolder === null || isCreatingFolder === 'root' || isCreatingFolder === false) ? null : (isCreatingFolder as string),
       });
       await loadCategories();
       setExpandedFolders(prev => new Set([...prev, newId]));
@@ -120,17 +120,19 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
           <div key={cat.id}>
             <div 
               style={{
-                padding: '6px 8px',
+                padding: '4px 8px',
                 display: 'flex',
                 alignItems: 'center',
                 cursor: 'pointer',
-                borderRadius: '6px',
                 color: 'var(--text-secondary)',
                 fontWeight: 500,
                 fontSize: '13px',
                 userSelect: 'none',
+                transition: 'background-color 0.1s'
               }}
               onClick={() => toggleFolder(cat.id)}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               onContextMenu={(e) => {
                 e.preventDefault();
                 setIsCreatingFolder(cat.id);
@@ -163,21 +165,19 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
             key={article.id}
             onClick={() => onSelectArticle(article.id)}
             style={{
-              padding: '7px 12px 7px 24px',
+              padding: '4px 12px 4px 24px',
               cursor: 'pointer',
-              borderRadius: '6px',
               backgroundColor: article.id === selectedArticleId ? 'var(--bg-tertiary)' : 'transparent',
               color: article.id === selectedArticleId ? 'var(--text-primary)' : 'var(--text-secondary)',
               display: 'flex',
               alignItems: 'center',
               fontSize: '13px',
-              transition: 'all 0.15s',
-              borderLeft: article.id === selectedArticleId ? '3px solid var(--accent-color)' : '3px solid transparent',
-              boxShadow: article.id === selectedArticleId ? 'inset 20px 0 20px -20px var(--accent-glow)' : 'none',
+              transition: 'all 0.1s',
+              borderLeft: article.id === selectedArticleId ? '2px solid var(--accent-color)' : '2px solid transparent',
               marginBottom: '1px'
             }}
           >
-            <FileText size={13} style={{ marginRight: '10px', opacity: 0.7 }} />
+            <FileText size={13} style={{ marginRight: '6px', opacity: 0.7 }} />
             <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {article.title || 'Untitled'}
             </span>
@@ -197,12 +197,20 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
       color: 'var(--text-primary)',
       zIndex: 10
     }}>
-      <div style={{ padding: '20px 16px 12px', borderBottom: '1px solid var(--border-color)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-          <h2 style={{ fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', margin: 0 }}>WorldBuilder</h2>
-          <button onClick={onGoHome} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }} title="Go to Dashboard">
-            <Home size={16} />
-          </button>
+      <div style={{ padding: '12px 16px 8px', borderBottom: '1px solid var(--border-color)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+          <h2 style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', margin: 0 }}>Explorer</h2>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button onClick={() => onNewArticle()} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }} title="New Article">
+              <Plus size={14} />
+            </button>
+            <button onClick={() => { setIsCreatingFolder('root'); setNewFolderName(''); }} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }} title="New Folder">
+              <FolderPlus size={14} />
+            </button>
+            <button onClick={onGoHome} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }} title="Go to Dashboard">
+              <Home size={14} />
+            </button>
+          </div>
         </div>
         
         {/* Search Bar */}
@@ -234,38 +242,9 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
         </div>
       </div>
 
-      <div style={{ padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-        <button 
-          onClick={() => onNewArticle()}
-          style={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '8px',
-            backgroundColor: 'var(--accent-color)',
-            color: 'white',
-            padding: '8px 16px',
-            borderRadius: '6px',
-            fontWeight: 500,
-            fontSize: '13px',
-            transition: 'all 0.2s',
-            boxShadow: '0 0 15px var(--accent-glow)',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-1px)';
-            e.currentTarget.style.boxShadow = '0 0 25px var(--accent-glow)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = '0 0 15px var(--accent-glow)';
-          }}
-        >
-          <Plus size={15} /> New Article
-        </button>
+      <div style={{ padding: '8px 16px', display: 'flex', flexDirection: 'column', gap: '6px', borderBottom: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
           {[
-            { icon: <FolderPlus size={14} />, label: 'Folder', onClick: () => { setIsCreatingFolder(null); setNewFolderName(''); } },
             { icon: <Network size={14} />, label: 'Graph', onClick: onOpenGraph },
             { icon: <Presentation size={14} />, label: 'Board', onClick: onOpenWhiteboard },
             { icon: <Map size={14} />, label: 'Map', onClick: onOpenMap },
@@ -282,22 +261,21 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '4px',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                backgroundColor: 'transparent',
                 color: 'var(--text-secondary)',
-                padding: '6px 8px',
-                borderRadius: '6px',
-                border: '1px solid var(--border-color)',
+                padding: '4px 6px',
+                borderRadius: '4px',
+                border: '1px solid transparent',
                 fontSize: '11px',
-                fontWeight: 500,
                 cursor: 'pointer',
-                transition: 'all 0.15s ease',
+                transition: 'all 0.1s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)';
                 e.currentTarget.style.color = 'var(--text-primary)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+                e.currentTarget.style.backgroundColor = 'transparent';
                 e.currentTarget.style.color = 'var(--text-secondary)';
               }}
               title={btn.label}
@@ -315,7 +293,7 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
         </div>
 
         {/* Inline folder creation at root */}
-        {isCreatingFolder === null && renderFolderInput()}
+        {isCreatingFolder === 'root' && renderFolderInput()}
 
         {filteredArticles ? (
           // Search results (flat list)

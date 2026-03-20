@@ -21,11 +21,9 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab }: TabBarPro
   return (
     <div className="glass-panel" style={{
       display: 'flex',
-      alignItems: 'center',
-      borderBottom: '1px solid var(--border-color)',
-      padding: '6px 8px',
-      gap: '8px',
-      height: '44px',
+      alignItems: 'flex-end',
+      backgroundColor: 'var(--bg-tertiary)',
+      height: '35px',
       overflowX: 'auto',
       flexShrink: 0,
       scrollbarWidth: 'none', // Firefox
@@ -41,22 +39,20 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab }: TabBarPro
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 12px',
-              backgroundColor: isActive ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
-              borderRadius: '6px',
+              padding: '0 10px',
+              backgroundColor: isActive ? 'var(--bg-primary)' : 'transparent',
+              borderRight: '1px solid var(--border-color)',
+              borderTop: isActive ? '1px solid var(--accent-color)' : '1px solid transparent',
               color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
               cursor: 'pointer',
               fontSize: '13px',
-              fontWeight: isActive ? 500 : 400,
-              height: '32px',
+              height: '100%',
               minWidth: '120px',
               maxWidth: '200px',
-              transition: 'all 0.15s ease',
-              boxShadow: isActive ? '0 0 12px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.05)' : 'none',
-              borderBottom: isActive ? '2px solid var(--accent-color)' : '2px solid transparent',
+              transition: 'background-color 0.1s ease',
             }}
             onMouseEnter={(e) => {
-              if (!isActive) e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.04)';
+              if (!isActive) e.currentTarget.style.backgroundColor = 'var(--bg-secondary)';
             }}
             onMouseLeave={(e) => {
               if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';

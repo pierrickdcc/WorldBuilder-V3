@@ -14,8 +14,8 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
         minHeight: '600px',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'flex-start',
-        padding: '0 10%',
+        justifyContent: 'center', /* Centered layout */
+        padding: '0', /* Remove side padding to keep it centered perfectly */
         overflow: 'hidden'
       }}>
         {/* Background Map Image */}
@@ -36,7 +36,7 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
         <div style={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at 30% 50%, rgba(5,5,10,0.85) 0%, rgba(5,5,10,0.4) 50%, transparent 100%)',
+          background: 'radial-gradient(ellipse at 50% 50%, rgba(5,5,10,0.85) 0%, rgba(5,5,10,0.4) 50%, transparent 100%)',
           zIndex: 1
         }} />
         <div style={{
@@ -47,10 +47,7 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
         }} />
 
         {/* Hero Content */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', transform: 'translateY(-20px)', animation: 'fadeInUp 1s ease-out' }}>
-          <div style={{ display: 'inline-block', padding: '6px 12px', borderRadius: '20px', background: 'rgba(217, 70, 239, 0.15)', border: '1px solid var(--accent-color)', color: 'var(--accent-hover)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1.5rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-            Next-Gen Worldbuilding
-          </div>
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: '900px', margin: '0 auto', textAlign: 'center', transform: 'translateY(-20px)', animation: 'fadeInUp 1s ease-out', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h1 style={{
             fontFamily: 'var(--font-mono)',
             fontSize: '4.8rem',
@@ -76,7 +73,7 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
             The ultimate offline-first toolset for visionaries. Organize lore, link ideas dynamically, map out kingdoms, and forge campaigns seamlessly.
           </p>
           
-          <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '20px', alignItems: 'center', justifyContent: 'center' }}>
             <button
               onClick={onEnter}
               className="glass-button"
@@ -325,7 +322,10 @@ export function HomeDashboard({ onEnter }: HomeDashboardProps) {
             { img: 4, title: 'The World Forge', desc: 'Where the gods first struck the anvil of creation.' },
             { img: 5, title: 'Age of Myths', desc: 'When magic ran wild and titans shaped the continents.' },
             { img: 6, title: 'The First Empire', desc: 'The rise of mortals and the dawn of civilization.' },
-            { img: 7, title: 'Current Era', desc: 'A fragile peace hangs by a thread. The future is yours.' }
+            { img: 7, title: 'Current Era', desc: 'A fragile peace hangs by a thread. The future is yours.' },
+            { img: 8, title: 'The Void Expansion', desc: 'Discover new dimensions hidden in the folds of spacetime.' },
+            { img: 9, title: 'Echoes of the Ancients', desc: 'Relics of a forgotten past whisper their secrets.' },
+            { img: 10, title: 'The Final Frontier', desc: 'Chart the unknown and map the destiny of the cosmos.' }
           ].map((chapter, idx) => (
             <div key={chapter.img} className="chronicle-page" style={{ 
               backgroundImage: `url("./subject${chapter.img}.png")`,

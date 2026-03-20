@@ -129,13 +129,13 @@ function App() {
     openTab(tab.type, tab.id, tab.title, currentGroup === 'left' ? 'right' : 'left');
   };
 
-  const handleNewArticle = async () => {
+  const handleNewArticle = async (categoryId?: string) => {
     const now = new Date().toISOString();
     const newArticle: Article = {
       id: generateId(),
       title: '',
       content: '',
-      categoryId: null, // Assuming no category is selected by default for a new article
+      categoryId: categoryId || null,
       templateId: null,
       templateData: '{}',
       frontmatter: '{}',
@@ -146,7 +146,11 @@ function App() {
       await window.electronAPI.createArticle(newArticle);
       await loadArticles();
       
-      setEditingArticles(prev => new Set(prev).add(newArticle.id));
+      setEditingArticles(prev => {
+        const newSet = new Set(prev);
+        newSet.add(newArticle.id);
+        return newSet;
+      });
       openTab('article', newArticle.id, 'Untitled');
     }
   };
