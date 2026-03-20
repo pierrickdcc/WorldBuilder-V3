@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 :root {
   /* Core Colors - VS Code native feel */
   --bg-base: #1e1e1e;
@@ -24,21 +25,54 @@
   --accent-secondary-glow: rgba(77, 77, 77, 0.4);
   
   /* State Colors */
+=======
+/* WorldBuilder — Design System */
+
+:root {
+  --bg-base: #09090f;
+  --bg-primary: #0f0f18;
+  --bg-secondary: #13131e;
+  --bg-tertiary: #1a1a28;
+  --border-color: rgba(255, 255, 255, .06);
+  --border-highlight: rgba(139, 111, 255, .45);
+
+  --text-primary: #e2deff;
+  --text-secondary: #9d96c8;
+  --text-muted: #504d6e;
+
+  --accent-color: #7c3aed;
+  --accent-hover: #8b6fff;
+  --accent-glow: rgba(124, 58, 237, .3);
+  --accent-secondary: #06b6d4;
+  --accent-secondary-glow: rgba(6, 182, 212, .25);
+
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   --danger-color: #ef4444;
   --success-color: #10b981;
   --warning-color: #f59e0b;
 
+<<<<<<< HEAD
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 }
 
 * {
+=======
+  --font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+<<<<<<< HEAD
 body {
   font-family: var(--font-family);
   background-color: var(--bg-primary);
@@ -50,6 +84,51 @@ body {
 }
 
 /* UI Utilities */
+=======
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Layout */
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.titlebar-drag-region {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  -webkit-app-region: drag;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ── Shared */
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 .glass-panel {
   background: var(--bg-secondary);
 }
@@ -57,6 +136,7 @@ body {
 .glass-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
+<<<<<<< HEAD
   border-radius: 4px;
 }
 
@@ -115,11 +195,59 @@ a:hover {
   color: var(--accent-hover);
 }
 
+=======
+  border-radius: 8px;
+}
+
+/* ── Scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .07);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+/* ── Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -.02em;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+a:hover {
+  color: #c4b5fd;
+}
+
+/* ── Inputs */
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 button {
   font-family: var(--font-family);
   cursor: pointer;
   border: none;
   background: none;
+<<<<<<< HEAD
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -133,16 +261,39 @@ input, textarea, select {
 }
 
 input:focus, textarea:focus {
+=======
+  transition: all .15s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-family);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+textarea:focus {
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   outline: none;
   border-color: var(--accent-color) !important;
   box-shadow: 0 0 0 2px var(--accent-glow);
 }
 
+<<<<<<< HEAD
 /* ===== TipTap WYSIWYG Editor Styles ===== */
+=======
+/* ═══════════════════════ TipTap */
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 .tiptap-content .tiptap {
   outline: none;
   min-height: 100%;
   color: var(--text-primary);
+<<<<<<< HEAD
   font-size: 16px;
   line-height: 1.75;
 }
@@ -198,19 +349,86 @@ input:focus, textarea:focus {
 
 .tiptap-content .tiptap li {
   margin-bottom: 0.25em;
+=======
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.tiptap-content .tiptap>*+* {
+  margin-top: .7em;
+}
+
+.tiptap-content .tiptap h1 {
+  font-size: 2.1em;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1.5em;
+  margin-bottom: .5em;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.tiptap-content .tiptap h2 {
+  font-size: 1.55em;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.4em;
+  margin-bottom: .4em;
+}
+
+.tiptap-content .tiptap h3 {
+  font-size: 1.22em;
+  font-weight: 600;
+  color: var(--accent-hover);
+  margin-top: 1.2em;
+  margin-bottom: .3em;
+}
+
+.tiptap-content .tiptap p {
+  margin-bottom: .55em;
+  color: var(--text-secondary);
+}
+
+.tiptap-content .tiptap ul {
+  padding-left: 1.5em;
+  list-style: disc;
+  margin-bottom: .7em;
+}
+
+.tiptap-content .tiptap ol {
+  padding-left: 1.5em;
+  list-style: decimal;
+  margin-bottom: .7em;
+}
+
+.tiptap-content .tiptap li {
+  margin-bottom: .25em;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   color: var(--text-secondary);
 }
 
 .tiptap-content .tiptap blockquote {
   border-left: 3px solid var(--accent-color);
+<<<<<<< HEAD
   padding-left: 16px;
   margin-left: 0;
   color: var(--text-muted);
   font-style: italic;
+=======
+  padding: 8px 16px;
+  margin: 14px 0;
+  color: var(--text-muted);
+  font-style: italic;
+  background: rgba(124, 58, 237, .05);
+  border-radius: 0 6px 6px 0;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .tiptap-content .tiptap a,
 .tiptap-content .tiptap .editor-link {
+<<<<<<< HEAD
   color: var(--accent-color);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -220,15 +438,28 @@ input:focus, textarea:focus {
 
 .tiptap-content .tiptap a:hover {
   color: var(--accent-hover);
+=======
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .tiptap-content .tiptap code {
   background: var(--bg-tertiary);
+<<<<<<< HEAD
   color: #f97316;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.9em;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
+=======
+  color: #fb923c;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: .88em;
+  font-family: var(--font-mono);
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .tiptap-content .tiptap pre {
@@ -249,7 +480,11 @@ input:focus, textarea:focus {
 .tiptap-content .tiptap hr {
   border: none;
   border-top: 1px solid var(--border-color);
+<<<<<<< HEAD
   margin: 1.5em 0;
+=======
+  margin: 1.4em 0;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .tiptap-content .tiptap strong {
@@ -257,11 +492,14 @@ input:focus, textarea:focus {
   font-weight: 600;
 }
 
+<<<<<<< HEAD
 .tiptap-content .tiptap em {
   color: var(--text-secondary);
 }
 
 /* Placeholder */
+=======
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 .tiptap-content .tiptap p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
@@ -271,6 +509,7 @@ input:focus, textarea:focus {
   font-style: italic;
 }
 
+<<<<<<< HEAD
 /* Selection */
 .tiptap-content .tiptap ::selection {
   background: rgba(99, 102, 241, 0.3);
@@ -295,17 +534,49 @@ input:focus, textarea:focus {
   letter-spacing: 0.1em;
   margin-bottom: 8px;
   opacity: 0.8;
+=======
+.tiptap-content .tiptap ::selection {
+  background: rgba(124, 58, 237, .28);
+}
+
+/* ═══════════════════════ Secret Block */
+.secret-block {
+  border-left: 3px solid var(--accent-color);
+  background: rgba(124, 58, 237, .05);
+  padding: 12px 16px;
+  margin: 1.4em 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.secret-block::before {
+  content: 'GM ONLY — SECRET';
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent-hover);
+  letter-spacing: .15em;
+  margin-bottom: 8px;
+  opacity: .7;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .secret-block .secret-content {
   color: var(--text-secondary);
 }
 
+<<<<<<< HEAD
 /* Blur effect in read-only mode */
 .article-viewer .secret-block .secret-content {
   filter: blur(8px);
   opacity: 0.5;
   transition: all 0.3s ease;
+=======
+.article-viewer .secret-block .secret-content {
+  filter: blur(6px);
+  opacity: .4;
+  transition: all .4s ease;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   user-select: none;
 }
 
@@ -315,6 +586,7 @@ input:focus, textarea:focus {
   user-select: auto;
 }
 
+<<<<<<< HEAD
 /* ===== RPG Stat Block ===== */
 .rpg-stat-block {
   background: var(--bg-secondary);
@@ -326,11 +598,24 @@ input:focus, textarea:focus {
   position: relative;
   overflow: hidden;
   color: var(--text-primary);
+=======
+/* ═══════════════════════ RPG Stat Block */
+.rpg-stat-block {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-highlight);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 1.5em 0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .3);
+  position: relative;
+  overflow: hidden;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .rpg-stat-block::before {
   content: '';
   position: absolute;
+<<<<<<< HEAD
   top: 0; left: 0; right: 0;
   height: 4px;
   background: linear-gradient(90deg, var(--accent-secondary), var(--accent-color));
@@ -339,10 +624,22 @@ input:focus, textarea:focus {
 
 .rpg-stat-block h2 {
   color: var(--accent-color);
+=======
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover), #ec4899);
+}
+
+.rpg-stat-block h2 {
+  color: var(--accent-hover);
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
   font-family: var(--font-mono);
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 8px;
   margin-top: 0;
+<<<<<<< HEAD
   text-transform: uppercase;
   font-size: 1.25em;
   letter-spacing: 0.05em;
@@ -351,22 +648,40 @@ input:focus, textarea:focus {
 .rpg-stat-block p {
   margin-bottom: 8px;
   line-height: 1.6;
+=======
+  font-size: 1em;
+  letter-spacing: .06em;
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 }
 
 .rpg-stat-block hr {
   border: none;
+<<<<<<< HEAD
   border-top: 1px solid var(--accent-color);
   opacity: 0.3;
   margin: 16px 0;
 }
 
 
+=======
+  border-top: 1px solid rgba(124, 58, 237, .25);
+  margin: 12px 0;
+}
+
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
 .rpg-stat-block strong {
   color: var(--accent-hover);
 }
 
+<<<<<<< HEAD
 @keyframes slowPan {
   0% { transform: scale(1.05) translate(0, 0); }
   50% { transform: scale(1.1) translate(-1%, 1%); }
   100% { transform: scale(1.05) translate(1%, -1%); }
 }
+=======
+/* ═══════════════════════ Panel resizer */
+[data-panel-group-direction] {
+  display: flex !important;
+}
+>>>>>>> 5ba4b6b7a874e418a51c94b26bb765639b6d89eb
