@@ -32,10 +32,19 @@ export function initDb() {
       categoryId TEXT,
       templateId TEXT,
       templateData TEXT,
+      frontmatter TEXT,
       createdAt TEXT NOT NULL,
       updatedAt TEXT NOT NULL,
       FOREIGN KEY (categoryId) REFERENCES categories(id),
       FOREIGN KEY (templateId) REFERENCES templates(id)
+    );
+    
+    CREATE TABLE IF NOT EXISTS maps (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      image TEXT NOT NULL,
+      parentId TEXT,
+      pins TEXT DEFAULT '[]'
     );
     
     -- Handle missing columns if updating an existing older database
@@ -45,6 +54,7 @@ export function initDb() {
         db.prepare('ALTER TABLE articles ADD COLUMN categoryId TEXT').run();
         db.prepare('ALTER TABLE articles ADD COLUMN templateId TEXT').run();
         db.prepare('ALTER TABLE articles ADD COLUMN templateData TEXT DEFAULT "{}"').run();
+        db.prepare('ALTER TABLE articles ADD COLUMN frontmatter TEXT DEFAULT "{}"').run();
     }
     catch (e) {
         // Columns already exist
@@ -58,20 +68,22 @@ export function getArticleById(id) {
     return db.prepare('SELECT * FROM articles WHERE id = ?').get(id);
 }
 export function createArticle(article) {
-    const insert = db.prepare('INSERT INTO articles (id, title, content, categoryId, templateId, templateData, createdAt, updatedAt) VALUES (@id, @title, @content, @categoryId, @templateId, @templateData, @createdAt, @updatedAt)');
+    const insert = db.prepare('INSERT INTO articles (id, title, content, categoryId, templateId, templateData, frontmatter, createdAt, updatedAt) VALUES (@id, @title, @content, @categoryId, @templateId, @templateData, @frontmatter, @createdAt, @updatedAt)');
     insert.run({
         ...article,
-        templateData: article.templateData || '{}'
+        templateData: article.templateData || '{}',
+        frontmatter: article.frontmatter || '{}'
     });
     return article;
 }
 export function bulkCreateArticles(articles) {
-    const insert = db.prepare('INSERT INTO articles (id, title, content, categoryId, templateId, templateData, createdAt, updatedAt) VALUES (@id, @title, @content, @categoryId, @templateId, @templateData, @createdAt, @updatedAt)');
+    const insert = db.prepare('INSERT INTO articles (id, title, content, categoryId, templateId, templateData, frontmatter, createdAt, updatedAt) VALUES (@id, @title, @content, @categoryId, @templateId, @templateData, @frontmatter, @createdAt, @updatedAt)');
     const insertMany = db.transaction((arts) => {
         for (const art of arts) {
             insert.run({
                 ...art,
-                templateData: art.templateData || '{}'
+                templateData: art.templateData || '{}',
+                frontmatter: art.frontmatter || '{}'
             });
         }
     });
@@ -79,10 +91,11 @@ export function bulkCreateArticles(articles) {
     return articles.length;
 }
 export function updateArticle(article) {
-    const update = db.prepare('UPDATE articles SET title = @title, content = @content, categoryId = @categoryId, templateId = @templateId, templateData = @templateData, updatedAt = @updatedAt WHERE id = @id');
+    const update = db.prepare('UPDATE articles SET title = @title, content = @content, categoryId = @categoryId, templateId = @templateId, templateData = @templateData, frontmatter = @frontmatter, updatedAt = @updatedAt WHERE id = @id');
     update.run({
         ...article,
-        templateData: article.templateData || '{}'
+        templateData: article.templateData || '{}',
+        frontmatter: article.frontmatter || '{}'
     });
     return article;
 }
@@ -117,5 +130,33 @@ export function updateTemplate(template) {
 export function deleteTemplate(id) {
     db.prepare('UPDATE articles SET templateId = NULL WHERE templateId = ?').run(id);
     db.prepare('DELETE FROM templates WHERE id = ?').run(id);
+}
+// Map operations
+export function getMaps() {
+    return db.prepare('SELECT * FROM maps ORDER BY name ASC').all();
+}
+export function getMapById(id) {
+    return db.prepare('SELECT * FROM maps WHERE id = ?').get(id);
+}
+export function createMap(map) {
+    const insert = db.prepare('INSERT INTO maps (id, name, image, parentId, pins) VALUES (@id, @name, @image, @parentId, @pins)');
+    insert.run({
+        ...map,
+        pins: map.pins || '[]'
+    });
+    return map;
+}
+export function updateMap(map) {
+    const update = db.prepare('UPDATE maps SET name = @name, image = @image, parentId = @parentId, pins = @pins WHERE id = @id');
+    update.run({
+        ...map,
+        pins: map.pins || '[]'
+    });
+    return map;
+}
+export function deleteMap(id) {
+    db.prepare('DELETE FROM maps WHERE id = ?').run(id);
+    // Also delete child maps?
+    db.prepare('DELETE FROM maps WHERE parentId = ?').run(id);
 }
 export default db;

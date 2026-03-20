@@ -1,4 +1,4 @@
-import { FileText, Plus, Database, Network, Upload, Folder, FolderPlus, FolderOpen, ChevronRight, ChevronDown, Settings, Map, Search, X, Check } from 'lucide-react';
+import { FileText, Plus, Database, Network, Upload, Folder, FolderPlus, FolderOpen, ChevronRight, ChevronDown, Settings, Map, Search, X, Check, Clock, Presentation, Home, BookOpen } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import type { Category, Article } from '../types/electron';
 
@@ -10,10 +10,14 @@ interface SidebarProps {
   onImportJson: () => void;
   onOpenTemplates: () => void;
   onOpenMap: () => void;
+  onOpenTimeline: () => void;
+  onOpenWhiteboard: () => void;
+  onOpenTutorial: () => void;
+  onGoHome: () => void;
   selectedArticleId?: string;
 }
 
-export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, onImportJson, onOpenTemplates, onOpenMap, selectedArticleId }: SidebarProps) {
+export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, onImportJson, onOpenTemplates, onOpenMap, onOpenTimeline, onOpenWhiteboard, onOpenTutorial, onGoHome, selectedArticleId }: SidebarProps) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState('');
@@ -21,6 +25,10 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
   // false = not creating, null = creating at root, string = creating as child of that id
   const [newFolderName, setNewFolderName] = useState('');
   const folderInputRef = useRef<HTMLInputElement>(null);
+
+  const generateId = () => {
+    return Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+  };
 
   const loadCategories = async () => {
     if (window.electronAPI) {
@@ -41,12 +49,14 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
 
   const submitNewFolder = async () => {
     if (newFolderName.trim() && window.electronAPI) {
+      const newId = generateId();
       await window.electronAPI.createCategory({
-        id: crypto.randomUUID(),
+        id: newId,
         name: newFolderName.trim(),
         parentId: isCreatingFolder === null ? null : (isCreatingFolder as string),
       });
       await loadCategories();
+      setExpandedFolders(prev => new Set([...prev, newId]));
     }
     setIsCreatingFolder(false);
     setNewFolderName('');
@@ -163,6 +173,7 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
               fontSize: '13px',
               transition: 'all 0.15s',
               borderLeft: article.id === selectedArticleId ? '3px solid var(--accent-color)' : '3px solid transparent',
+              boxShadow: article.id === selectedArticleId ? 'inset 20px 0 20px -20px var(--accent-glow)' : 'none',
               marginBottom: '1px'
             }}
           >
@@ -177,17 +188,22 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
   };
 
   return (
-    <div style={{
+    <div className="glass-panel" style={{
       width: '280px',
-      backgroundColor: 'var(--bg-secondary)',
       borderRight: '1px solid var(--border-color)',
       display: 'flex',
       flexDirection: 'column',
       height: '100%',
-      color: 'var(--text-primary)'
+      color: 'var(--text-primary)',
+      zIndex: 10
     }}>
       <div style={{ padding: '20px 16px 12px', borderBottom: '1px solid var(--border-color)' }}>
-        <h2 style={{ fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', marginBottom: '12px' }}>WorldBuilder</h2>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+          <h2 style={{ fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', margin: 0 }}>WorldBuilder</h2>
+          <button onClick={onGoHome} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }} title="Go to Dashboard">
+            <Home size={16} />
+          </button>
+        </div>
         
         {/* Search Bar */}
         <div style={{ position: 'relative' }}>
@@ -233,7 +249,16 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
             borderRadius: '6px',
             fontWeight: 500,
             fontSize: '13px',
-            transition: 'background-color 0.2s',
+            transition: 'all 0.2s',
+            boxShadow: '0 0 15px var(--accent-glow)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-1px)';
+            e.currentTarget.style.boxShadow = '0 0 25px var(--accent-glow)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 0 15px var(--accent-glow)';
           }}
         >
           <Plus size={15} /> New Article
@@ -242,9 +267,11 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
           {[
             { icon: <FolderPlus size={14} />, label: 'Folder', onClick: () => { setIsCreatingFolder(null); setNewFolderName(''); } },
             { icon: <Network size={14} />, label: 'Graph', onClick: onOpenGraph },
+            { icon: <Presentation size={14} />, label: 'Board', onClick: onOpenWhiteboard },
+            { icon: <Map size={14} />, label: 'Map', onClick: onOpenMap },
+            { icon: <Clock size={14} />, label: 'Timeline', onClick: onOpenTimeline },
             { icon: <Upload size={14} />, label: 'Import', onClick: onImportJson },
             { icon: <Settings size={14} />, label: 'Templates', onClick: onOpenTemplates },
-            { icon: <Map size={14} />, label: 'Map', onClick: onOpenMap },
           ].map((btn, i) => (
             <button
               key={i}
@@ -255,15 +282,23 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '4px',
-                backgroundColor: 'var(--bg-tertiary)',
+                backgroundColor: 'rgba(255, 255, 255, 0.03)',
                 color: 'var(--text-secondary)',
                 padding: '6px 8px',
-                borderRadius: '5px',
+                borderRadius: '6px',
                 border: '1px solid var(--border-color)',
                 fontSize: '11px',
                 fontWeight: 500,
                 cursor: 'pointer',
-                transition: 'all 0.15s',
+                transition: 'all 0.15s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                e.currentTarget.style.color = 'var(--text-primary)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+                e.currentTarget.style.color = 'var(--text-secondary)';
               }}
               title={btn.label}
             >
@@ -316,6 +351,17 @@ export function Sidebar({ articles, onSelectArticle, onNewArticle, onOpenGraph, 
           // Normal tree view
           renderTree(null, 0)
         )}
+      </div>
+
+      <div style={{ padding: '12px', borderTop: '1px solid var(--border-color)', display: 'flex', gap: '8px' }}>
+        <button 
+          onClick={onOpenTutorial}
+          style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', padding: '6px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', transition: 'all 0.2s' }}
+          onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.borderColor = 'var(--border-color)'; }}
+        >
+          <BookOpen size={14} /> Help / Tutorial
+        </button>
       </div>
     </div>
   );

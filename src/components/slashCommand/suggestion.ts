@@ -1,7 +1,7 @@
 import { ReactRenderer } from '@tiptap/react';
 import tippy, { type Instance as TippyInstance } from 'tippy.js';
 import { CommandList } from './CommandList';
-import { Bold, Heading1, Heading2, Heading3, List, ListOrdered, Quote, Code, SeparatorHorizontal } from 'lucide-react';
+import { Bold, Heading1, Heading2, Heading3, List, ListOrdered, Quote, Code, SeparatorHorizontal, Shield } from 'lucide-react';
 import type { SuggestionOptions } from '@tiptap/suggestion';
 
 export const suggestion: Omit<SuggestionOptions, 'editor'> = {
@@ -68,6 +68,14 @@ export const suggestion: Omit<SuggestionOptions, 'editor'> = {
         icon: SeparatorHorizontal,
         command: ({ editor, range }: any) => {
           editor.chain().focus().deleteRange(range).setHorizontalRule().run();
+        },
+      },
+      {
+        title: 'Stat Block',
+        icon: Shield,
+        command: ({ editor, range }: any) => {
+          editor.chain().focus().deleteRange(range).toggleStatBlock().run();
+          editor.chain().focus().insertContent('<h2>Entity Name</h2><p><strong>HP:</strong> 10 | <strong>AC:</strong> 10</p><hr><p>Description...</p>').run();
         },
       },
     ].filter(item => item.title.toLowerCase().startsWith(query.toLowerCase())).slice(0, 10);

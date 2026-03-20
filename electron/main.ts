@@ -4,7 +4,8 @@ import { fileURLToPath } from 'url';
 import { 
   initDb, getArticles, getArticleById, createArticle, updateArticle, deleteArticle, bulkCreateArticles, Article,
   getCategories, createCategory, deleteCategory, Category,
-  getTemplates, createTemplate, updateTemplate, deleteTemplate, Template
+  getTemplates, createTemplate, updateTemplate, deleteTemplate, Template,
+  getMaps, getMapById, createMap, updateMap, deleteMap, WorldMap
 } from './database.js';
 import * as fs from 'fs';
 import * as crypto from 'crypto';
@@ -73,6 +74,13 @@ ipcMain.handle('createTemplate', (_, template) => createTemplate(template));
 ipcMain.handle('updateTemplate', (_, template) => updateTemplate(template));
 ipcMain.handle('deleteTemplate', (_, id) => deleteTemplate(id));
 
+// Maps
+ipcMain.handle('getMaps', () => getMaps());
+ipcMain.handle('getMapById', (_, id) => getMapById(id));
+ipcMain.handle('createMap', (_, map) => createMap(map));
+ipcMain.handle('updateMap', (_, map) => updateMap(map));
+ipcMain.handle('deleteMap', (_, id) => deleteMap(id));
+
 // Bulk JSON Import
 ipcMain.handle('importJson', async () => {
   if (!mainWindow) return { success: false, error: 'No main window' };
@@ -104,6 +112,7 @@ ipcMain.handle('importJson', async () => {
       categoryId: null,
       templateId: null,
       templateData: '{}',
+      frontmatter: '{}',
       createdAt: now,
       updatedAt: now
     }));

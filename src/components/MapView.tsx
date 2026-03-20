@@ -3,7 +3,7 @@ import { MapContainer, ImageOverlay, Marker, Popup, useMapEvents } from 'react-l
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Article } from '../types/electron';
-import { Upload, MapPin, Trash2 } from 'lucide-react';
+import { Upload, MapPin, Trash2, Plus } from 'lucide-react';
 
 // Fix Leaflet default marker icons in bundlers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -18,7 +18,16 @@ interface MapPin {
   lat: number;
   lng: number;
   articleId: string | null;
+  targetMapId: string | null; // For nested maps
   label: string;
+}
+
+interface WorldMap {
+  id: string;
+  name: string;
+  image: string;
+  parentId: string | null;
+  pins: string;
 }
 
 interface MapViewProps {
@@ -37,7 +46,9 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
 }
 
 export function MapView({ articles, onSelectArticle }: MapViewProps) {
-  const [mapImage, setMapImage] = useState<string | null>(null);
+  const [maps, setMaps] = useState<WorldMap[]>([]);
+  const [activeMapId, setActiveMapId] = useState<string | null>(null);
+  
   const [pins, setPins] = useState<MapPin[]>([]);
   const [isPlacingPin, setIsPlacingPin] = useState(false);
   const [imageDimensions, setImageDimensions] = useState({ w: 1024, h: 768 });
@@ -47,82 +58,122 @@ export function MapView({ articles, onSelectArticle }: MapViewProps) {
   const [pendingPin, setPendingPin] = useState<{lat: number, lng: number} | null>(null);
   const [pinLabel, setPinLabel] = useState('');
   const [pinArticleId, setPinArticleId] = useState('');
+  const [pinTargetMapId, setPinTargetMapId] = useState('');
   const pinLabelRef = useRef<HTMLInputElement>(null);
 
-  // Load saved state from localStorage
+  const loadMaps = async () => {
+    if (window.electronAPI) {
+      const loadedMaps = await window.electronAPI.getMaps();
+      setMaps(loadedMaps);
+      if (loadedMaps.length > 0 && !activeMapId) {
+        setActiveMapId(loadedMaps[0].id);
+      }
+    }
+  };
+
   useEffect(() => {
-    const savedPins = localStorage.getItem('worldbuilder-map-pins');
-    const savedImage = localStorage.getItem('worldbuilder-map-image');
-    const savedDimensions = localStorage.getItem('worldbuilder-map-dimensions');
-    if (savedPins) setPins(JSON.parse(savedPins));
-    if (savedImage) setMapImage(savedImage);
-    if (savedDimensions) setImageDimensions(JSON.parse(savedDimensions));
+    loadMaps();
   }, []);
 
-  // Persist state
+  const activeMap = maps.find(m => m.id === activeMapId) || null;
+
+  // Evaluate image dimensions when active map changes
   useEffect(() => {
-    localStorage.setItem('worldbuilder-map-pins', JSON.stringify(pins));
-  }, [pins]);
+    if (activeMap?.image) {
+      const img = new Image();
+      img.onload = () => setImageDimensions({ w: img.width, h: img.height });
+      img.src = activeMap.image;
+      
+      try {
+        setPins(JSON.parse(activeMap.pins || '[]'));
+      } catch {
+        setPins([]);
+      }
+    } else {
+      setPins([]);
+    }
+  }, [activeMapId, activeMap?.image, activeMap?.pins]);
 
   // Focus label input when pin form opens
   useEffect(() => {
     if (pendingPin && pinLabelRef.current) pinLabelRef.current.focus();
   }, [pendingPin]);
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (event) => {
+    reader.onload = async (event) => {
       const dataUrl = event.target?.result as string;
-      const img = new Image();
-      img.onload = () => {
-        setImageDimensions({ w: img.width, h: img.height });
-        localStorage.setItem('worldbuilder-map-dimensions', JSON.stringify({ w: img.width, h: img.height }));
-      };
-      img.src = dataUrl;
-      setMapImage(dataUrl);
-      localStorage.setItem('worldbuilder-map-image', dataUrl);
+      
+      if (activeMap && window.electronAPI) {
+        const updated = { ...activeMap, image: dataUrl };
+        await window.electronAPI.updateMap(updated);
+        await loadMaps();
+      } else if (window.electronAPI) {
+        const name = prompt('Enter a name for this new map:') || 'New Map';
+        const newMap = await window.electronAPI.createMap({
+          id: crypto.randomUUID(),
+          name,
+          image: dataUrl,
+          parentId: null,
+          pins: '[]'
+        });
+        await loadMaps();
+        setActiveMapId(newMap.id);
+      }
     };
     reader.readAsDataURL(file);
   };
 
+  const savePinsToDb = async (newPins: MapPin[]) => {
+    setPins(newPins);
+    if (activeMap && window.electronAPI) {
+      await window.electronAPI.updateMap({
+        ...activeMap,
+        pins: JSON.stringify(newPins)
+      });
+      await loadMaps();
+    }
+  };
+
   const handleMapClick = (lat: number, lng: number) => {
-    if (!isPlacingPin) return;
+    if (!isPlacingPin || !activeMap) return;
     setPendingPin({ lat, lng });
     setPinLabel('');
     setPinArticleId('');
+    setPinTargetMapId('');
     setIsPlacingPin(false);
   };
 
   const submitPin = () => {
-    if (!pendingPin || !pinLabel.trim()) return;
+    if (!pendingPin || !pinLabel.trim() || !activeMap) return;
     const newPin: MapPin = {
       id: crypto.randomUUID(),
       lat: pendingPin.lat,
       lng: pendingPin.lng,
       articleId: pinArticleId || null,
+      targetMapId: pinTargetMapId || null,
       label: pinLabel.trim(),
     };
-    setPins(prev => [...prev, newPin]);
-    setPendingPin(null);
-    setPinLabel('');
-    setPinArticleId('');
+    savePinsToDb([...pins, newPin]);
+    cancelPin();
   };
 
   const cancelPin = () => {
     setPendingPin(null);
     setPinLabel('');
     setPinArticleId('');
+    setPinTargetMapId('');
   };
 
   const handleDeletePin = (pinId: string) => {
-    setPins(prev => prev.filter(p => p.id !== pinId));
+    savePinsToDb(pins.filter(p => p.id !== pinId));
   };
 
   const bounds: L.LatLngBoundsLiteral = [[0, 0], [imageDimensions.h, imageDimensions.w]];
 
-  if (!mapImage) {
+  if (!activeMap) {
     return (
       <div style={{
         height: '100%',
@@ -181,9 +232,52 @@ export function MapView({ articles, onSelectArticle }: MapViewProps) {
         alignItems: 'center',
         gap: '12px',
       }}>
-        <h3 style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: 600, marginRight: 'auto' }}>
-          🗺️ World Map
+        <h3 style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: 600 }}>
+          🗺️ Cartography
         </h3>
+        
+        {/* Map Selector */}
+        <select
+          value={activeMapId || ''}
+          onChange={(e) => setActiveMapId(e.target.value)}
+          style={{
+            padding: '6px 12px',
+            background: 'var(--bg-tertiary)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-color)',
+            borderRadius: '6px',
+            fontSize: '13px',
+            outline: 'none',
+            maxWidth: '200px',
+            marginLeft: 'auto'
+          }}
+        >
+          {maps.map(m => (
+            <option key={m.id} value={m.id}>{m.name}</option>
+          ))}
+        </select>
+        
+        <button
+          onClick={() => {
+            setActiveMapId(null);
+            fileInputRef.current?.click();
+          }}
+          style={{
+            padding: '8px 16px',
+            background: 'var(--bg-tertiary)',
+            color: 'var(--text-primary)',
+            border: '1px dashed var(--border-color)',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            fontSize: '13px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}
+        >
+          <Plus size={14} /> New Map
+        </button>
+
         <button
           onClick={() => setIsPlacingPin(!isPlacingPin)}
           style={{
@@ -238,7 +332,7 @@ export function MapView({ articles, onSelectArticle }: MapViewProps) {
           maxBounds={bounds}
         >
           <ImageOverlay
-            url={mapImage}
+            url={activeMap.image}
             bounds={bounds}
           />
           <MapClickHandler onMapClick={handleMapClick} />
@@ -266,6 +360,28 @@ export function MapView({ articles, onSelectArticle }: MapViewProps) {
                         }}
                       >
                         Open Article →
+                      </button>
+                    </div>
+                  )}
+                  {pin.targetMapId && (
+                    <div style={{ marginTop: '8px' }}>
+                      <button
+                        onClick={() => {
+                          if (pin.targetMapId) setActiveMapId(pin.targetMapId);
+                        }}
+                        style={{
+                          display: 'block',
+                          width: '100%',
+                          padding: '6px 10px',
+                          background: 'var(--bg-tertiary)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--border-color)',
+                          borderRadius: '4px',
+                          cursor: 'pointer',
+                          fontSize: '12px',
+                        }}
+                      >
+                        Enter Map 🗺️
                       </button>
                     </div>
                   )}
@@ -356,11 +472,28 @@ export function MapView({ articles, onSelectArticle }: MapViewProps) {
                 color: 'var(--text-primary)',
                 borderRadius: '6px',
                 fontSize: '13px',
-                marginBottom: '12px',
+                marginBottom: '8px',
               }}
             >
               <option value="">Link to article (optional)</option>
               {articles.map(a => <option key={a.id} value={a.id}>{a.title || 'Untitled'}</option>)}
+            </select>
+            <select
+              value={pinTargetMapId}
+              onChange={(e) => setPinTargetMapId(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '8px 12px',
+                background: 'var(--bg-primary)',
+                border: '1px solid var(--border-color)',
+                color: 'var(--text-primary)',
+                borderRadius: '6px',
+                fontSize: '13px',
+                marginBottom: '12px',
+              }}
+            >
+              <option value="">Link to nested map (optional)</option>
+              {maps.filter(m => m.id !== activeMap.id).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button

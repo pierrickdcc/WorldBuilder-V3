@@ -39,6 +39,14 @@ export interface Template {
   fields: string; // JSON array of field definitions: { name: string, type: 'text'|'number'|'longtext' }
 }
 
+export interface WorldMap {
+  id: string;
+  name: string;
+  image: string; // Data URL of the image
+  parentId: string | null;
+  pins: string; // JSON string of MapPin[]
+}
+
 // Initialize tables
 export function initDb() {
   db.exec(`
@@ -66,6 +74,14 @@ export function initDb() {
       updatedAt TEXT NOT NULL,
       FOREIGN KEY (categoryId) REFERENCES categories(id),
       FOREIGN KEY (templateId) REFERENCES templates(id)
+    );
+    
+    CREATE TABLE IF NOT EXISTS maps (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      image TEXT NOT NULL,
+      parentId TEXT,
+      pins TEXT DEFAULT '[]'
     );
     
     -- Handle missing columns if updating an existing older database
@@ -164,6 +180,39 @@ export function updateTemplate(template: Template): Template {
 export function deleteTemplate(id: string) {
   db.prepare('UPDATE articles SET templateId = NULL WHERE templateId = ?').run(id);
   db.prepare('DELETE FROM templates WHERE id = ?').run(id);
+}
+
+// Map operations
+export function getMaps(): WorldMap[] {
+  return db.prepare('SELECT * FROM maps ORDER BY name ASC').all() as WorldMap[];
+}
+
+export function getMapById(id: string): WorldMap | undefined {
+  return db.prepare('SELECT * FROM maps WHERE id = ?').get(id) as WorldMap | undefined;
+}
+
+export function createMap(map: WorldMap): WorldMap {
+  const insert = db.prepare('INSERT INTO maps (id, name, image, parentId, pins) VALUES (@id, @name, @image, @parentId, @pins)');
+  insert.run({
+    ...map,
+    pins: map.pins || '[]'
+  });
+  return map;
+}
+
+export function updateMap(map: WorldMap): WorldMap {
+  const update = db.prepare('UPDATE maps SET name = @name, image = @image, parentId = @parentId, pins = @pins WHERE id = @id');
+  update.run({
+    ...map,
+    pins: map.pins || '[]'
+  });
+  return map;
+}
+
+export function deleteMap(id: string) {
+  db.prepare('DELETE FROM maps WHERE id = ?').run(id);
+  // Also delete child maps?
+  db.prepare('DELETE FROM maps WHERE parentId = ?').run(id);
 }
 
 export default db;

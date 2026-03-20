@@ -17,4 +17,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
   createTemplate: (template: any) => ipcRenderer.invoke('createTemplate', template),
   updateTemplate: (template: any) => ipcRenderer.invoke('updateTemplate', template),
   deleteTemplate: (id: string) => ipcRenderer.invoke('deleteTemplate', id),
+
+  getMaps: () => ipcRenderer.invoke('getMaps'),
+  getMapById: (id: string) => ipcRenderer.invoke('getMapById', id),
+  createMap: (map: any) => ipcRenderer.invoke('createMap', map),
+  updateMap: (map: any) => ipcRenderer.invoke('updateMap', map),
+  deleteMap: (id: string) => ipcRenderer.invoke('deleteMap', id),
 });
+

@@ -22,6 +22,14 @@ export interface Template {
   fields: string; 
 }
 
+export interface WorldMap {
+  id: string;
+  name: string;
+  image: string;
+  parentId: string | null;
+  pins: string;
+}
+
 export interface IElectronAPI {
   ping: () => Promise<string>;
   getArticles: () => Promise<Article[]>;
@@ -39,6 +47,12 @@ export interface IElectronAPI {
   createTemplate: (template: Template) => Promise<Template>;
   updateTemplate: (template: Template) => Promise<Template>;
   deleteTemplate: (id: string) => Promise<void>;
+  
+  getMaps: () => Promise<WorldMap[]>;
+  getMapById: (id: string) => Promise<WorldMap | undefined>;
+  createMap: (map: WorldMap) => Promise<WorldMap>;
+  updateMap: (map: WorldMap) => Promise<WorldMap>;
+  deleteMap: (id: string) => Promise<void>;
 }
 
 declare global {

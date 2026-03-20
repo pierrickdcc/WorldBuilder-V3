@@ -2,9 +2,11 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
-import { Bold, Italic, Strikethrough, Heading1, Heading2, List, ListOrdered, Quote, Link as LinkIcon } from 'lucide-react';
+import { Bold, Italic, Strikethrough, Heading1, Heading2, List, ListOrdered, Quote, Link as LinkIcon, EyeOff } from 'lucide-react';
 import { SlashCommand } from './slashCommand/SlashCommand';
 import { suggestion } from './slashCommand/suggestion';
+import { SecretBlock } from './extensions/SecretBlock';
+import { StatBlock } from './extensions/StatBlock';
 import 'tippy.js/dist/tippy.css';
 
 interface TipTapEditorProps {
@@ -105,6 +107,13 @@ const MenuBar = ({ editor }: { editor: any }) => {
       >
         <Quote size={16} />
       </button>
+      <button
+        onClick={() => editor.chain().focus().toggleSecretBlock().run()}
+        style={btnStyle(editor.isActive('secretBlock'))}
+        title="Secret Block (GM Only)"
+      >
+        <EyeOff size={16} />
+      </button>
       <div style={{ width: '1px', background: 'var(--border-color)', margin: '0 4px' }} />
       <button
         onClick={() => {
@@ -132,6 +141,8 @@ export function TipTapEditor({ content, onChange, onSuggestionMatch, editorRef }
   const editor = useEditor({
     extensions: [
       StarterKit,
+      SecretBlock,
+      StatBlock,
       SlashCommand.configure({
         suggestion,
       }),

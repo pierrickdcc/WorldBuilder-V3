@@ -170,7 +170,7 @@ export function ArticleViewer({ article, onEdit }: ArticleViewerProps) {
         {/* Content rendered as HTML */}
         <div style={{ display: 'flex', flexDirection: 'row', gap: '24px' }}>
           <div
-            className="tiptap-content"
+            className="tiptap-content article-viewer"
             style={{ flex: 1, fontSize: '16px', lineHeight: 1.75, color: 'var(--text-secondary)' }}
           >
             <div
